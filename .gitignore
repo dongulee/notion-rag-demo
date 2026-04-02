@@ -1,0 +1,21 @@
+# 환경 변수
+.env
+
+# 데이터 (크롤링/중간/생성 산출물)
+data/*
+!data/CLAUDE.md
+
+# 런타임 상태
+.saige/
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# 숨김 폴더 (`.claude`, `.omc` 제외)
+.DS_Store
+.vscode/
+.idea/
