@@ -7,6 +7,27 @@ Notion 페이지를 크롤링하여 Weaviate 벡터DB에 적재하고,
 Notion → Markdown → Chunking → Weaviate (embedding + rerank) → 검색 → PDF 출력까지
 전 과정을 로컬 transformer 모델만으로 구성한 것이 특징입니다.
 
+## 데모 시나리오
+
+이 프로젝트는 **CS 엔지니어가 고객 문의를 접수했을 때** 유사 이력을 빠르게 찾아 대응하는 워크플로를 시연합니다.
+
+```
+고객 문의 (증상 로그 / 이메일)
+        ↓
+/voc-search '<입력 텍스트>'
+  → Claude가 핵심 증상·키워드 추출
+  → Weaviate near_text 검색 (top-k * 3 후보)
+  → cross-encoder reranking → 상위 5건 반환
+  → 각 결과: 제목 / 증상 요약 / 조치방안 / 유사도 출력
+        ↓  (검색 결과는 .saige/last_search.json에 자동 저장)
+/voc-guide
+  → 검색 결과를 비기술적 언어로 재구성
+  → 단계별 조치 안내 PDF 생성 (output/ 저장)
+  → 고객 전달용 파일 경로 안내
+```
+
+두 커맨드는 상태 파일(`.saige/last_search.json`)로 연결되므로, `/voc-search` 후 별도 인자 없이 `/voc-guide`를 실행하면 됩니다.
+
 ## 사용법
 - `/voc-search '<쿼리 또는 증상>'` — 유사 문서 검색 + 관련 내용 표시
 - `/voc-guide` — 이전 검색 결과 기반 PDF 리포트 생성
