@@ -17,11 +17,11 @@ CS Engineer가 고객 문의(로그, 이메일 등)를 입력하면 사내 Notio
 
 ## 환경 변수 (.env)
 ```
-WEAVIATE_URL=http://<host>:8080       # http (사내 서버)
-WEAVIATE_GRPC_URL=http://<host>:50051 # gRPC 포트 (방화벽 열려 있어야 함)
-WEAVIATE_API_KEY=                     # anonymous access — 불필요
-NOTION_API_TOKEN=...
-NOTION_PAGE_ID=...
+WEAVIATE_URL=<your-weaviate-url>
+WEAVIATE_GRPC_URL=<your-weaviate-grpc-url>
+WEAVIATE_API_KEY=<your-api-key-or-empty>
+NOTION_API_TOKEN=<your-notion-token>
+NOTION_PAGE_ID=<your-page-id>
 ```
 
 ## 세부 문서 참조

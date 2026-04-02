@@ -68,9 +68,8 @@ raw JSON의 블록 구조를 헤딩 경계 기준으로 청킹.
 
 - **입력**: `data/chunks/chunks.json`
 - **컬렉션**: `NotionDocument`
-- **Vectorizer**: `text2vec-transformers` (multi-qa-MiniLM-L6-cos-v1)
-- **Reranker**: `reranker-transformers` (cross-encoder-ms-marco-MiniLM-L-6-v2)
-- **연결**: `skip_init_checks=True` (gRPC 헬스체크 우회), anonymous access
+- **Vectorizer**: `text2vec-transformers`
+- **Reranker**: `reranker-transformers`
 - **옵션**: `--recreate` (컬렉션 재생성), `--collection` (기본 `NotionDocument`)
 
 #### `voc_search.py`
