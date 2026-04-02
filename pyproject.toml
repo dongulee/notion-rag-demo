@@ -1,7 +1,7 @@
 [project]
-name = "saige-rag"
+name = "notion-rag-demo"
 version = "0.1.0"
-description = "VoC 이력 조회 기반 조치방안 안내 Claude Code Agent"
+description = "Notion 문서 기반 RAG 파이프라인 데모 — embedding, reranking, PDF 리포트 생성"
 requires-python = ">=3.11"
 dependencies = [
     "weaviate-client>=4.0",

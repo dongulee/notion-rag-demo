@@ -1,11 +1,12 @@
 # data/ — 데이터 디렉토리
 
-> 이 디렉토리 전체는 `.gitignore`에 포함됩니다.
+> `data/` 하위 파일은 `.gitignore`에 포함됩니다 (이 파일 제외).
+> 직접 크롤링한 Notion 콘텐츠와 파이프라인 중간 산출물을 저장합니다.
 
 ## 구조
 ```
 data/
-  notion_content/   # 크롤링 원본 (MD + 첨부파일)
+  notion_content/   # Notion 크롤링 원본 (MD + 첨부파일)
   raw/              # parse_notion_md.py 출력 (JSON)
   chunks/           # chunk_documents.py 출력 (JSON)
 ```
@@ -23,8 +24,7 @@ Notion 페이지를 크롤링한 원본 파일들.
 | `{hash}_{원본명}.eml` | 첨부 이메일 |
 | `{hash}_{원본명}.zip` | 기타 첨부파일 |
 
-- **현황**: MD 파일 79개, 첨부파일 114개
-- **파이프라인에서 사용**: `parse_notion_md.py`가 32자 hex `.md`만 처리 (첨부파일 스킵)
+- `parse_notion_md.py`는 32자 hex `.md` 파일만 처리하고 나머지 첨부파일은 스킵합니다.
 
 ---
 
@@ -47,7 +47,6 @@ Notion 페이지를 크롤링한 원본 파일들.
 }
 ```
 
-- **현황**: 76개 JSON (3개 빈 콘텐츠로 skip)
 - **block type**: `heading_1`, `heading_2`, `heading_3`, `paragraph`
 
 ---
@@ -70,6 +69,3 @@ Notion 페이지를 크롤링한 원본 파일들.
   }
 ]
 ```
-
-- **현황**: 총 676개 청크, 평균 82 tokens
-- **Weaviate 적재 완료**: `NotionDocument` 컬렉션 676개 오브젝트

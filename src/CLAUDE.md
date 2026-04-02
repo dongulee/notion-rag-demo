@@ -3,8 +3,8 @@
 ## 구조
 ```
 src/
-  scripts/       # Bash 호출용 Python 스크립트 (파이프라인 각 단계)
-  saige_mcp/     # MCP 서버 모듈 (추후 확장용)
+  scripts/       # 파이프라인 각 단계를 담당하는 Python 스크립트
+  saige_mcp/     # MCP 서버 모듈 (확장용)
 ```
 
 ---
@@ -45,7 +45,7 @@ uv run python src/scripts/embed_and_load.py --recreate
 
 - **입력**: `data/notion_content/*.md`
 - **출력**: `data/raw/{page_id}.json`
-- **페이지 식별**: 파일명이 32자 hex인 것만 Notion 페이지로 처리 (첨부파일 제외)
+- **페이지 식별**: 파일명이 32자 hex인 파일만 처리 (첨부파일 제외)
 - **제목 추출**: 첫 번째 `#` 헤딩 사용
 - **변환 규칙**:
   - `# / ## / ###` → `heading_1/2/3` 블록
@@ -73,14 +73,14 @@ raw JSON의 블록 구조를 헤딩 경계 기준으로 청킹.
 - **옵션**: `--recreate` (컬렉션 재생성), `--collection` (기본 `NotionDocument`)
 
 #### `voc_search.py`
-Weaviate에서 유사 VoC 이력 검색 후 reranking.
+Weaviate에서 쿼리와 유사한 문서를 검색하고 reranking.
 
 - **검색 전략**: `near_text` (fetch `top_k * 3`) → `Rerank(prop="content")` → top-k 반환
 - **출력**: JSON (`query`, `results[]`) + `.saige/last_search.json` 자동 저장
 - **옵션**: `--query` (필수), `--top-k` (기본 5)
 
 #### `voc_generate_pdf.py`
-`.saige/last_search.json` 기반 고객 안내용 PDF 생성.
+검색 결과를 바탕으로 PDF 리포트 생성.
 
 - **입력**: `.saige/last_search.json`
 - **출력**: `output/` 디렉토리
@@ -89,4 +89,4 @@ Weaviate에서 유사 VoC 이력 검색 후 reranking.
 ---
 
 ## src/saige_mcp/
-MCP 서버 모듈. 현재 `__init__.py`만 존재 (추후 확장 예정).
+MCP 서버 모듈. 현재 `__init__.py`만 존재 (확장 예정).

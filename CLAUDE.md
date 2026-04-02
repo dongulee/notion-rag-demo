@@ -1,16 +1,19 @@
-# SaigeRAG — VoC 이력 조회 기반 조치방안 안내 Agent
+# notion-rag-demo — Notion 기반 RAG 파이프라인 데모
 
 ## 프로젝트 개요
-CS Engineer가 고객 문의(로그, 이메일 등)를 입력하면 사내 Notion 문서 기반 RAG를 통해
-유사 VoC 이력과 과거 조치방안을 검색하고, 고객 전달용 PDF 가이드를 자동 생성합니다.
+Notion 페이지를 크롤링하여 Weaviate 벡터DB에 적재하고,
+자연어 쿼리로 유사 문서를 검색한 뒤 PDF 리포트를 생성하는 RAG 파이프라인 데모입니다.
+
+Notion → Markdown → Chunking → Weaviate (embedding + rerank) → 검색 → PDF 출력까지
+전 과정을 로컬 transformer 모델만으로 구성한 것이 특징입니다.
 
 ## 사용법
-- `/voc-search '<증상 또는 로그>'` — 유사 VoC 이력 검색 + 조치방안 표시
-- `/voc-guide` — 이전 검색 결과 기반 고객 안내용 PDF 가이드 생성
+- `/voc-search '<쿼리 또는 증상>'` — 유사 문서 검색 + 관련 내용 표시
+- `/voc-guide` — 이전 검색 결과 기반 PDF 리포트 생성
 
 ## 기술 스택
-- **벡터DB**: Weaviate v4 (사내 인스턴스, `text2vec-transformers` + `reranker-transformers`)
-- **컬렉션명**: `NotionDocument` (general purpose)
+- **벡터DB**: Weaviate v4 (`text2vec-transformers` + `reranker-transformers`)
+- **컬렉션**: `NotionDocument`
 - **검색 전략**: vector similarity (`near_text`) → cross-encoder rerank → top-k 반환
 - **PDF**: fpdf2 + NanumGothic.ttf 번들
 - **상태 공유**: `.saige/last_search.json` (Skill 간 자동 저장/로드)
@@ -26,4 +29,4 @@ NOTION_PAGE_ID=<your-page-id>
 
 ## 세부 문서 참조
 - [`src/CLAUDE.md`](src/CLAUDE.md) — 스크립트별 역할, 실행 방법, 파이프라인 흐름
-- [`data/CLAUDE.md`](data/CLAUDE.md) — 데이터 디렉토리 구조, 포맷, 현황
+- [`data/CLAUDE.md`](data/CLAUDE.md) — 데이터 디렉토리 구조 및 포맷
