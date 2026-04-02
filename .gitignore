@@ -15,6 +15,9 @@ __pycache__/
 *.pyo
 .venv/
 
+# 테스트
+tests/
+
 # 숨김 폴더 (`.claude`, `.omc` 제외)
 .DS_Store
 .vscode/
